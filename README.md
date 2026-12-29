@@ -25,13 +25,18 @@
       padding: 0;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+    }
+
     body {
       font-family: 'Tajawal', sans-serif;
       background: radial-gradient(circle at top right, #3a0f16, var(--bg-dark) 60%),
                   radial-gradient(circle at bottom left, #2a0c12, var(--bg-dark) 70%);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
       line-height: 1.7;
       touch-action: pan-y;
     }
@@ -49,6 +54,7 @@
     .container {
       position: relative;
       z-index: 1;
+      width: 100%;
       max-width: 900px;
       margin: 0 auto;
       padding: 24px 18px 80px;
