@@ -2,19 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى وجه الخير — شاهد</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إلى وجه الخير | شهد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-1: #0d0911;
-      --bg-2: #1c1124;
-      --glass: rgba(255, 255, 255, 0.055);
-      --glass-strong: rgba(255, 255, 255, 0.09);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #faf5fc;
-      --muted: #d6c8de;
-      --rose: #f28cb0;
-      --gold: #f3d28b;
+      --bg-dark: #14080a;
+      --bg-card: rgba(42, 16, 20, 0.72);
+      --accent-burgundy: #7a1c28;
+      --accent-rose: #d96b78;
+      --accent-gold: #e6c280;
+      --text-main: #fdf6f0;
+      --text-muted: #d8c3ba;
+      --border-glow: rgba(230, 194, 128, 0.25);
     }
 
     * {
@@ -23,485 +25,608 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(242, 140, 176, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 25%, rgba(243, 210, 139, 0.12), transparent 45%),
-        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at top right, #3a0f16, var(--bg-dark) 60%),
+                  radial-gradient(circle at bottom left, #2a0c12, var(--bg-dark) 70%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 22px 15px 64px;
-      line-height: 1.85;
       overflow-x: hidden;
+      line-height: 1.7;
+      touch-action: pan-y;
     }
 
-    .wrap {
-      max-width: 560px;
+    /* خلفية نجوم خفيفة */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
       margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* شاشة الترحيب */
+    #welcome-screen {
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px 20px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    /* الواجهة الأولى مع الصورة */
-    .hero-frame {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(243, 210, 139, 0.28);
-      margin-bottom: 18px;
-      background: #140d19;
-    }
-
-    .hero-img {
-      width: 100%;
-      max-height: 430px;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .hero-badge {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(242, 140, 176, 0.16);
-      border: 1px solid rgba(242, 140, 176, 0.32);
-      color: var(--rose);
-      font-size: 13px;
-      margin-bottom: 10px;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: rgba(230, 194, 128, 0.12);
+      border: 1px solid var(--border-glow);
+      color: var(--accent-gold);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-burgundy), var(--accent-rose));
+      box-shadow: 0 0 40px rgba(217, 107, 120, 0.35);
+      margin-bottom: 26px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+      border: 3px solid var(--bg-dark);
+      display: block;
     }
 
     h1 {
-      font-size: 28px;
-      line-height: 1.35;
-      margin-bottom: 8px;
+      font-family: 'Amiri', serif;
+      font-size: 2.6rem;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 15px rgba(230, 194, 128, 0.25);
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-burgundy), #a32638);
       color: #fff;
-    }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    h2 {
-      font-size: 19px;
-      color: var(--gold);
+      border: 1px solid rgba(230, 194, 128, 0.4);
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.1rem;
       font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(122, 28, 40, 0.5);
+      transition: all 0.3s ease;
     }
 
-    .section-num {
-      font-size: 12px;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 35px rgba(217, 107, 120, 0.45);
     }
 
-    /* العد التنازلي الثابت */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+    /* المحتوى الرئيسي */
+    #main-content {
+      display: none;
+      animation: fadeInUp 1s ease forwards;
     }
 
-    .time-box {
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 6px;
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
       text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
     }
 
-    .time-val {
-      display: block;
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
     }
 
-    .time-lbl {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* خطوة بخطوة */
-    .story-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .story-step {
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-    }
-
-    .story-step strong {
-      display: block;
-      color: var(--rose);
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-
-    .story-step p {
-      color: var(--text);
-      font-size: 15px;
-    }
-
-    /* البطاقات القابلة للقلب بدون تكبير */
-    .cards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* بطاقات تقلّب */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
     }
 
     .flip-card {
-      width: 100%;
-      text-align: right;
-      background: var(--glass-strong);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      color: var(--text);
+      background: transparent;
+      height: 190px;
+      perspective: 1000px;
       cursor: pointer;
-      transition: background-color 0.35s ease, border-color 0.35s ease;
     }
 
-    .flip-card.is-open {
-      background: rgba(242, 140, 176, 0.12);
-      border-color: rgba(242, 140, 176, 0.45);
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
     }
 
-    .flip-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold);
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-glow);
+      backdrop-filter: blur(10px);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, rgba(66, 20, 27, 0.8), rgba(28, 10, 14, 0.9));
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    }
+
+    .flip-front .icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .flip-front h3 {
+      font-size: 1.25rem;
+      color: var(--accent-gold);
       margin-bottom: 6px;
     }
 
-    .flip-body {
-      font-size: 15px;
-      color: var(--text);
+    .flip-front span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, var(--accent-burgundy), #471119);
+      color: #fff;
+      transform: rotateY(180deg);
+      box-shadow: 0 10px 30px rgba(217, 107, 120, 0.25);
+    }
+
+    .flip-back p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    /* عداد عيد الميلاد */
+    .countdown-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 30px 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .gemini-tag {
+      color: var(--accent-rose);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .time-item {
+      background: rgba(20, 8, 10, 0.65);
+      border: 1px solid rgba(230, 194, 128, 0.2);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+
+    .time-item .num {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .time-item .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* زر السعادة */
+    .happiness-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    #compliment-display {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+      margin-bottom: 22px;
+      font-family: 'Amiri', serif;
       transition: opacity 0.3s ease;
     }
 
-    .flip-hint {
-      display: block;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--rose);
+    /* الرسالة الأخيرة */
+    .letter-card {
+      background: linear-gradient(160deg, rgba(64, 19, 26, 0.85), rgba(26, 9, 12, 0.95));
+      border: 1px solid rgba(230, 194, 128, 0.35);
+      border-radius: 28px;
+      padding: 40px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
 
-    /* رسالة ختامية */
-    .letter {
-      font-size: 15.5px;
-      color: var(--text);
-      white-space: pre-line;
+    .letter-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.38rem;
+      line-height: 2;
+      color: #fdf6f0;
+      max-width: 700px;
+      margin: 0 auto 24px;
     }
 
     .signature {
-      margin-top: 14px;
-      color: var(--gold);
+      color: var(--accent-gold);
+      font-size: 1.1rem;
       font-weight: 700;
-      font-size: 15px;
     }
 
-    /* زر الاحتفال */
-    .celebrate-btn {
-      width: 100%;
-      border: 1px solid rgba(243, 210, 139, 0.45);
-      border-radius: 18px;
-      padding: 16px 18px;
-      font-size: 17px;
-      font-weight: 800;
-      color: #190d1f;
-      background: linear-gradient(135deg, var(--rose), var(--gold));
-      cursor: pointer;
-      transition: filter 0.25s ease;
-    }
-
-    .celebrate-btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .celebrate-panel {
-      display: none;
-      margin-top: 14px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(242, 140, 176, 0.14);
-      border: 1px solid rgba(242, 140, 176, 0.38);
-      text-align: center;
-    }
-
-    .celebrate-panel.show {
-      display: block;
-    }
-
-    .celebrate-panel h3 {
-      color: var(--gold);
-      font-size: 19px;
-      margin-bottom: 6px;
-    }
-
-    .celebrate-panel p {
-      color: var(--text);
-      font-size: 15px;
-    }
-
-    /* طبقة الاحتفال الهادئة */
-    #fx-layer {
+    /* قلوب متطايرة */
+    .heart {
       position: fixed;
-      inset: 0;
+      font-size: 1.4rem;
       pointer-events: none;
-      overflow: hidden;
-      z-index: 9999;
+      animation: riseUp 3s ease-out forwards;
+      z-index: 999;
     }
 
-    .fx-item {
-      position: absolute;
-      top: -32px;
-      font-size: 20px;
-      opacity: 0.92;
-      animation: gentleFall linear forwards;
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
     }
 
-    @keyframes gentleFall {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.95;
-      }
-      100% {
-        transform: translateY(108vh) rotate(140deg);
-        opacity: 0;
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes riseUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.6) rotate(25deg); opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2.1rem; }
+      .letter-text { font-size: 1.2rem; }
+      .time-item .num { font-size: 1.4rem; }
+      .photo-frame { width: 160px; height: 160px; }
     }
   </style>
 </head>
 <body>
-  <div id="fx-layer" aria-hidden="true"></div>
 
-  <main class="wrap">
-    <!-- 1. الواجهة الأولى: صورة شاهد -->
-    <section class="card">
-      <div class="hero-frame">
-        <img
-          src="shahd.jpg"
-          alt="شاهد — وجه الخير"
-          class="hero-img"
-          onerror="this.parentElement.style.display='none';"
-        />
+  <canvas id="stars-canvas"></canvas>
+
+  <div class="container">
+    <!-- واجهة الترحيب -->
+    <section id="welcome-screen">
+      <div class="badge">✨ 31 / 5 • برج الجوزاء ✨</div>
+      <div class="photo-frame">
+        <img src="shahd.jpg" alt="شهد - وجه الخير">
       </div>
-      <div class="hero-badge">✦ 31 أيار · وجه الخير</div>
-      <h1>كل عام وأنتِ بخير يا شاهد</h1>
-      <p class="hero-sub">
-        خذي وقتك واقرأي الصفحة سطر بسطر على مهلك؛ كل تفصيل هون مكتوب إلك.
+      <h1>أهلاً بـ وجه الخير، شهد</h1>
+      <p class="subtitle">
+        هالصفحة الصغيرة معمولة إلك وبس... فيها كم تفصيل حلو عنك، وكلام طالع من القلب. جاهزة؟
       </p>
+      <button class="btn-primary" onclick="startJourney()">اضغطي هون لنبلش 🤍</button>
     </section>
 
-    <!-- 2. العد التنازلي -->
-    <section class="card">
-      <div class="section-head">
-        <h2>العد التنازلي لـ 31/5</h2>
-        <span class="section-num">01</span>
-      </div>
-      <div class="countdown-grid">
-        <div class="time-box"><span class="time-val" id="cd-days">00</span><span class="time-lbl">يوم</span></div>
-        <div class="time-box"><span class="time-val" id="cd-hours">00</span><span class="time-lbl">ساعة</span></div>
-        <div class="time-box"><span class="time-val" id="cd-mins">00</span><span class="time-lbl">دقيقة</span></div>
-        <div class="time-box"><span class="time-val" id="cd-secs">00</span><span class="time-lbl">ثانية</span></div>
-      </div>
-    </section>
+    <!-- المحتوى الرئيسي -->
+    <main id="main-content">
 
-    <!-- 3. خطوة بخطوة -->
-    <section class="card">
-      <div class="section-head">
-        <h2>رحلة صغيرة خطوة بخطوة</h2>
-        <span class="section-num">02</span>
-      </div>
-      <div class="story-steps">
-        <div class="story-step">
-          <strong>الخطوة الأولى — الأثر</strong>
-          <p>في ناس بتمرّ عادي، وفي ناس وجودها بيهدّي القلب وبيخلي الأيام أدفى وأجمل.</p>
+      <!-- بطاقات تقلب -->
+      <section class="section">
+        <h2 class="section-title">شغلات بتلفت فيكِ</h2>
+        <p class="section-desc">اضغطي على كل بطاقة لتشوفي شو مخبيالك وراها</p>
+
+        <div class="cards-grid">
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">🎙️</div>
+                <h3>صوتك</h3>
+                <span>اضغطي لتقلبيها</span>
+              </div>
+              <div class="flip-back">
+                <p>في أصوات بتنسمع، وصوتك من النوع اللي بيريّح البال وبيهدّي الدنيا بأقل كلمة.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">🧠</div>
+                <h3>تفكيرك</h3>
+                <span>اضغطي لتقلبيها</span>
+              </div>
+              <div class="flip-back">
+                <p>عقلك وأسلوبك بالحكي بيخلّوا أي نقاش معك ممتع، وذكاء الجوزاء فيكِ بيبيّن بأحلى صورة.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">🌸</div>
+                <h3>تربايتك</h3>
+                <span>اضغطي لتقلبيها</span>
+              </div>
+              <div class="flip-back">
+                <p>أخلاقك ورُقي تعاملك بيسبقوا أي كلام، وهاد أكتر شي بيخلي الواحد يحترمك ويكبرك بقلبه.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">✨</div>
+                <h3>جمالك</h3>
+                <span>اضغطي لتقلبيها</span>
+              </div>
+              <div class="flip-back">
+                <p>جمالك مو بس بالملامح الحلوة، الأجمل إنك بتجمعي بين حضور هادي وروح بتنعسّق.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="icon">👁️</div>
+                <h3>عيونك</h3>
+                <span>اضغطي لتقلبيها</span>
+              </div>
+              <div class="flip-back">
+                <p>عيونك فيها لغة لحالها... بتحكي صدق، وطيبة، ولمعة ما بتمر مرور الكرام.</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="story-step">
-          <strong>الخطوة الثانية — الدعاء</strong>
-          <p>يا رب سنة مليانة طمأنينة، وخطوات ثابتة، وفرحة ما بتعرف الانقطاع.</p>
+      </section>
+
+      <!-- عداد عيد الميلاد -->
+      <section class="section">
+        <div class="countdown-box">
+          <span class="gemini-tag">♊ القاسم المشترك الأجمل: برج الجوزاء</span>
+          <h2 class="section-title" style="margin-bottom: 18px;">قديه باقي لعيد ميلادك (31 أيار)؟</h2>
+          <div class="timer-grid">
+            <div class="time-item"><span class="num" id="days">0</span><span class="label">يوم</span></div>
+            <div class="time-item"><span class="num" id="hours">0</span><span class="label">ساعة</span></div>
+            <div class="time-item"><span class="num" id="minutes">0</span><span class="label">دقيقة</span></div>
+            <div class="time-item"><span class="num" id="seconds">0</span><span class="label">ثانية</span></div>
+          </div>
         </div>
-        <div class="story-step">
-          <strong>الخطوة الثالثة — الثبات</strong>
-          <p>مهما تغيّرت الظروف أو بعدت المسافات، مكانتك محفوظة وقلبي معك.</p>
+      </section>
+
+      <!-- زر السعادة -->
+      <section class="section">
+        <div class="happiness-box">
+          <h2 class="section-title">زر اللطف</h2>
+          <p class="section-desc" style="margin-bottom: 18px;">كل ما تحتاجي ابتسامة سريعة، اضغطي هون</p>
+          <div id="compliment-display">"اضغطي الزر تحت لتطلعلِك جملة حلوة"</div>
+          <button class="btn-primary" onclick="showCompliment()">عطيني جملة حلوة ✨</button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. بطاقات قابلة للقلب -->
-    <section class="card">
-      <div class="section-head">
-        <h2>بطاقات افتحيها على مهلك</h2>
-        <span class="section-num">03</span>
-      </div>
-      <div class="cards-stack">
-        <button
-          type="button"
-          class="flip-card"
-          data-open="false"
-          data-front="شو أكتر شي بيميزك بنظري؟"
-          data-back="صدقك، وطيبة قلبك، وهاد الهدوء اللي بيخلي أي حدا يحس بالأمان."
-        >
-          <div class="flip-title">البطاقة الأولى</div>
-          <div class="flip-body">شو أكتر شي بيميزك بنظري؟</div>
-          <span class="flip-hint">اضغطي لقراءة الجواب</span>
-        </button>
+      <!-- الرسالة الأخيرة -->
+      <section class="section">
+        <div class="letter-card">
+          <h2 class="section-title" style="margin-bottom: 18px;">كلمة أخيرة لـ وجه الخير</h2>
+          <p class="letter-text">
+            "يا شهد، مو كل يوم بيطلع بحياتنا حدا بنحس فيه بالراحة من أول كلمة. وجودك لحاله فرق، ولقب وجه الخير ما إجا من فراغ. أحلى شي بإننا جوزاء إنو في لغة مشتركة بتنفهم بلا شرح، بس إنتِ أضفتي عليها شي أعمق: صوت بيهدّي، تفكير بيلفت، عيون بتحكي، وترباية بتبيّن بكل تصرف. شكراً لأنك كنتِ صدفة حلوة... ضلّي متل ما إنتِ، وبتمنالك أيام تشبه جمالك وروحك."
+          </p>
+          <div class="signature">— دايماً وجه الخير 🤍</div>
+          <div style="margin-top: 26px;">
+            <button class="btn-primary" onclick="celebrate()">اضغطي للاحتفال 🎉</button>
+          </div>
+        </div>
+      </section>
 
-        <button
-          type="button"
-          class="flip-card"
-          data-open="false"
-          data-front="جملة ما بملّ من قولها"
-          data-back="وجودك نعمة، وضحكتك لحالها بتكفي لتعدل مزاج يوم كامل."
-        >
-          <div class="flip-title">البطاقة الثانية</div>
-          <div class="flip-body">جملة ما بملّ من قولها</div>
-          <span class="flip-hint">اضغطي لقراءة الجواب</span>
-        </button>
-
-        <button
-          type="button"
-          class="flip-card"
-          data-open="false"
-          data-front="أمنيتي إلك هالسنة"
-          data-back="توصلي لكل حلم تعبتي عشانه، وتكون أيامك الجاية أسهل وأحلى من كل اللي راح."
-        >
-          <div class="flip-title">البطاقة الثالثة</div>
-          <div class="flip-body">أمنيتي إلك هالسنة</div>
-          <span class="flip-hint">اضغطي لقراءة الجواب</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 5. رسالة -->
-    <section class="card">
-      <div class="section-head">
-        <h2>كلمة أخيرة</h2>
-        <span class="section-num">04</span>
-      </div>
-      <div class="letter">يا شاهد، هالصفحة مجرد ذكرى صغيرة بتقولك إنك دايماً بالبال، وإنو كل سنة وأنتِ أجمل وأقوى وأقرب للخير.</div>
-      <div class="signature">— من قلب بيتمنالك كل الخير</div>
-    </section>
-
-    <!-- 6. زر الاحتفال -->
-    <section class="card">
-      <button type="button" class="celebrate-btn" id="celebrateBtn">
-        اضغطي للاحتفال 🎉
-      </button>
-      <div class="celebrate-panel" id="celebratePanel">
-        <h3>ينعاد عليكي بالخير يا وجه الخير ✨</h3>
-        <p>عقبال المية بصحة وسلامة وراحة بال، والله يديم ضحكتك.</p>
-      </div>
-    </section>
-  </main>
+    </main>
+  </div>
 
   <script>
-    // العد التنازلي لـ 31 أيار القادم
-    function tickCountdown() {
+    // منع التكبير باللمس المزدوج أو القرص على الموبايل
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    // بدء الرحلة
+    function startJourney() {
+      document.getElementById('welcome-screen').style.display = 'none';
+      const main = document.getElementById('main-content');
+      main.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      burstHearts(12);
+    }
+
+    // قلب البطاقات
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+
+    // جمل زر اللطف
+    const compliments = [
+      "إنتِ من الناس اللي وجودهم بيحسّن مزاج اليوم لحاله.",
+      "ضحكتك وعيونك فيهم طاقة حلوة بتنشر راحة.",
+      "أحلى صدفة جوزاء ممكن تصير مع الواحد.",
+      "لا تغيري بطيبتك ولا بأسلوبك الراقي أبداً.",
+      "وجه الخير مو مجرد لقب... هو وصف حقيقي لإلك.",
+      "صوتك لحاله بيستاهل ينسمع بأحلى أوقات اليوم.",
+      "تفكيرك ووعيك بيخلّوكِ مميزة بأي مكان بتكوني فيه."
+    ];
+
+    function showCompliment() {
+      const display = document.getElementById('compliment-display');
+      const random = compliments[Math.floor(Math.random() * compliments.length)];
+      display.style.opacity = 0;
+      setTimeout(() => {
+        display.textContent = `"${random}"`;
+        display.style.opacity = 1;
+      }, 200);
+      burstHearts(5);
+    }
+
+    // عداد تنازلي لـ 31 أيار
+    function updateCountdown() {
       const now = new Date();
       let year = now.getFullYear();
-      let target = new Date(year, 4, 31, 0, 0, 0);
+      let target = new Date(year, 4, 31, 0, 0, 0); // أيار = 4 (يبدأ من 0)
+
       if (now > target) {
         target = new Date(year + 1, 4, 31, 0, 0, 0);
       }
-      const diff = Math.max(0, target - now);
 
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff / 3600000) % 24);
-      const m = Math.floor((diff / 60000) % 60);
-      const s = Math.floor((diff / 1000) % 60);
+      const diff = target - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
 
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
     }
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
 
-    // قلب البطاقات بسلاسة وبدون تكبير
-    document.querySelectorAll('.flip-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const isOpen = card.dataset.open === 'true';
-        const body = card.querySelector('.flip-body');
-        const hint = card.querySelector('.flip-hint');
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
-        body.style.opacity = '0';
+    // تأثير القلوب المتطايرة
+    function burstHearts(count = 15) {
+      const icons = ['❤️', '✨', '🤍', '🌸', '💫'];
+      for (let i = 0; i < count; i++) {
         setTimeout(() => {
-          if (isOpen) {
-            body.textContent = card.dataset.front;
-            hint.textContent = 'اضغطي لقراءة الجواب';
-            card.dataset.open = 'false';
-            card.classList.remove('is-open');
-          } else {
-            body.textContent = card.dataset.back;
-            hint.textContent = 'اضغطي للرجوع';
-            card.dataset.open = 'true';
-            card.classList.add('is-open');
-          }
-          body.style.opacity = '1';
-        }, 160);
-      });
-    });
-
-    // زر الاحتفال
-    const celebrateBtn = document.getElementById('celebrateBtn');
-    const celebratePanel = document.getElementById('celebratePanel');
-    const fxLayer = document.getElementById('fx-layer');
-    const items = ['🎉', '✨', '🤍', '🌸', '💖', '🎈'];
-
-    celebrateBtn.addEventListener('click', () => {
-      celebratePanel.classList.add('show');
-
-      for (let i = 0; i < 42; i++) {
-        const el = document.createElement('span');
-        el.className = 'fx-item';
-        el.textContent = items[i % items.length];
-        el.style.left = (Math.random() * 96) + 'vw';
-        el.style.animationDuration = (3.2 + Math.random() * 2.2) + 's';
-        el.style.animationDelay = (Math.random() * 0.8) + 's';
-        fxLayer.appendChild(el);
-
-        setTimeout(() => el.remove(), 6500);
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.bottom = '-20px';
+          heart.style.fontSize = (Math.random() * 18 + 16) + 'px';
+          heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 4500);
+        }, i * 100);
       }
-    });
+    }
+
+    function celebrate() {
+      burstHearts(28);
+    }
+
+    // خلفية نجوم هادئة
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        const opacity = (Math.sin(s.alpha) + 1) / 2;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(230, 194, 128, ${opacity * 0.65})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawStars();
   </script>
 </body>
 </html>
